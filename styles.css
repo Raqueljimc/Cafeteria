@@ -1,0 +1,241 @@
+ body, html {
+            margin: 0;
+            padding: 0;
+            background-color:#f9f8eb;
+            color: rgba(0, 0, 0, 0.75);
+        }
+        header {
+            font-family: "Source Serif 4";
+            font-size: large;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            background-color:#ede9da;
+        }
+        header h1 {
+            margin: 10px;
+            letter-spacing: 2px;
+        }
+        header h4 {
+            margin: 10px;
+            font-style: italic;
+        }
+        .cafe-padre {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+        }
+        .cafe {
+            width: 180px;
+            height: 210px;
+            margin-top: 40px;
+            background-color: #fffff8;
+            border-radius: 10px;
+            box-shadow: 5px 5px 12px #c8bca8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .leche img {
+            width: 80%;
+            height: auto;
+        }
+        .hielo img, .caramelo img {
+            width: 60%;
+            height: auto;
+        }
+        img {
+            transition: transform 500ms ease;
+            cursor: pointer;
+        }
+        img:hover {
+            transform: translateY(-40px) scale(115%);
+        }
+        .resumen-hielo, .resumen-leche, .resumen-caramelo {
+            position: absolute;
+            width: 450px;
+            height: 220px;
+            margin-top: 30px;
+            background-color: #fffff8;
+            border-radius: 10px;
+            box-shadow: 5px 5px 12px #c8bca8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 400ms ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .resumen-padre h2 {
+            font-family: "Source Serif 4";
+            margin: 0;
+        }
+        .resumen-padre h4 {
+            font-family: "Source Serif 4";
+            font-style: italic;
+            margin: 0;
+        }
+        .button-info {
+            width: 60px;
+            height: 28px;
+            margin-top: 4px;
+            opacity: 0.75;
+            border: none;
+            border-radius: 5px;
+            color: #fffff8;
+            background-color: rgba(0, 0, 0, 0.75);
+            cursor: pointer;
+            font-family: 'Arial', sans-serif;
+        }
+        .button-info:focus {
+            background-color: rgba(0, 0, 0);
+        }
+        .carro {
+            perspective: 600px;
+            width: 32px;
+            height: 28px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .carrito {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 400ms ease;
+        }
+        .carrito.girado {
+            transform: rotateY(180deg);
+        }
+        .boton {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backface-visibility: hidden;
+        }
+        .button-carrito { 
+            background-image: url("img/carrito.png");
+            background-size: 55%;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.75;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        .button-comprado {
+            background-color: rgb(62, 115, 62);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        .resumen-padre {
+            display: flex;
+            justify-content: center;
+        }
+        .resumen-b {
+            width: 450px;
+            height: 220px;
+            margin-top: 30px;
+            position: absolute;
+            background-color: #fffff8;
+            border-radius: 10px;
+            box-shadow: 5px 5px 12px #c8bca8;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 13px;
+            align-items: left;
+            font-family: "Source Serif 4";
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 200ms ease;
+            z-index: 0;
+        }
+        .resumen-b h3 {
+            margin: 0 0 0 20px;
+        }
+        @keyframes rellenar {
+            from { width: 0; }
+        }
+        .intensidad, .amargura, .acidez {
+            width: 350px;
+            height: 10px;
+            margin-left: 20px;
+            border-radius: 5px;
+            border: none;
+            background-color: #f6f2e7;
+            position: relative;
+            overflow: hidden;
+        }
+        .intensidad::after, .amargura::after, .acidez::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background-color: #d4cbb8;
+            border-radius: 5px;
+        }
+        .resumen-b-leche.visible .intensidad::after {
+            width: 70%;
+            animation: rellenar 800ms ease;
+            animation-delay: 50ms;
+            animation-fill-mode: backwards;
+        }
+        .resumen-b-leche.visible .amargura::after {
+            width: 50%;
+            animation: rellenar 800ms ease;
+            animation-delay: 100ms;
+            animation-fill-mode: backwards;
+        }
+        .resumen-b-leche.visible .acidez::after {
+            width: 85%;
+            animation: rellenar 800ms ease;
+            animation-delay: 150ms;
+            animation-fill-mode: backwards;
+        }
+        .resumen-b-hielo.visible .intensidad::after {
+            width: 50%;
+            animation: rellenar 800ms ease;
+            animation-delay: 50ms;
+            animation-fill-mode: backwards;
+        }
+        .resumen-b-hielo.visible .amargura::after {
+            width: 80%;
+            animation: rellenar 800ms ease;
+            animation-delay: 100ms;
+            animation-fill-mode: backwards;
+        }
+        .resumen-b-hielo.visible .acidez::after {
+            width: 30%;
+            animation: rellenar 800ms ease;
+            animation-delay: 150ms;
+            animation-fill-mode: backwards;
+        }
+        .resumen-b-caramelo.visible .intensidad::after {
+            width: 80%;
+            animation: rellenar 800ms ease;
+            animation-delay: 50ms;
+            animation-fill-mode: backwards;
+        }
+        .resumen-b-caramelo.visible .amargura::after {
+            width: 20%;
+            animation: rellenar 800ms ease;
+            animation-delay: 100ms;
+            animation-fill-mode: backwards;
+        }
+        .resumen-b-caramelo.visible .acidez::after {
+            width: 50%;
+            animation: rellenar 800ms ease;
+            animation-delay: 150ms;
+            animation-fill-mode: backwards;
+        }
